@@ -1,0 +1,28 @@
+import sys
+
+import pytest
+
+@pytest.mark.testing
+def test_py():
+    message = "Hello from test_py"
+    print(message)
+    assert message == "Hello from test_py"
+
+@pytest.mark.testing
+def test_new():
+    word = "Arsenal"
+    sentense = "Arsenal is amazing!!"
+    assert word in sentense   
+
+@pytest.mark.skipif(sys.version_info <= (3,10), reason="Requires Python 3.16 or higher")
+def test_incr():   
+    assert 1 + 1 == 2; 
+
+@pytest.mark.system
+def test_sys_major():
+    assert sys.version_info.major == 3, f"Expected Python 3, but got {sys.version_info.major}"
+
+@pytest.mark.testing
+@pytest.mark.parametrize("input,expected", [(1, 2), (2, 3), (3, 4)])
+def test_increment(input,expected):
+    assert input + 1 == expected, f"Expected {expected}, but got {input + 1}"
