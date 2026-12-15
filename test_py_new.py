@@ -2,6 +2,10 @@ import sys
 
 import pytest
 
+@pytest.mark.tryfirst
+def test_val_str():
+    assert "Clyde" in "Clyde Dsouza", "Expected 'Clyde' to be in 'Clyde Dsouza'"
+
 @pytest.mark.testing
 def test_py():
     message = "Hello from test_py"
@@ -26,3 +30,11 @@ def test_sys_major():
 @pytest.mark.parametrize("input,expected", [(1, 2), (2, 3), (3, 4)])
 def test_increment(input,expected):
     assert input + 1 == expected, f"Expected {expected}, but got {input + 1}"
+
+@pytest.mark.smoke
+def test_smoke():
+    assert 3 + 1 == 4    
+
+@pytest.mark.trylast
+def test_check_equal():
+    assert 5 == 5, "Expected 5 to be equal to 5"   
