@@ -15,17 +15,19 @@ def chrome_driver():
 
     print("Quit Browser")
     driver.quit()
- 
+
+@pytest.mark.browser(type="chrome") 
 def test_app1(chrome_driver):
     chrome_driver.get("https://www.google.com")
     print("Hello from test_app1")
 
-
+@pytest.mark.browser(type="chrome")
 def test_app2(chrome_driver):
     chrome_driver.get("https://www.gmail.com")
     print("Hello from test_app2")
 
 
+@pytest.mark.browser(type="chrome")
 def test_app3(chrome_driver):
     chrome_driver.get("https://www.github.com")
     print("Hello from test_app3")

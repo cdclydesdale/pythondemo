@@ -28,6 +28,7 @@ dev = [
 
 [tool.pytest.ini_options]
 markers = [
+    "browser(type): mark a test to run on a specific browser",
     "testing: tests that I create just to work on a quick pytest test",
     "system: test all system related tests",
     "smoke: quick critical-path tests",
