@@ -22,7 +22,6 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
-    "pytest-parallel>=0.1.1",
     "pytest-xdist>=3.8.0",
 ]
 
@@ -34,3 +33,4 @@ markers = [
     "smoke: quick critical-path tests",
     "slow: tests that take a long time to run"
 ]
+addopts = ["-n", "6"]

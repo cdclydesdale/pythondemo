@@ -49,6 +49,26 @@ to execute using uv
 
 **Note:** the custom markers needs to be registered in either `pyproject.toml` or `pyest.ini` file
 
+### Running browser tests
+
+Run tests marked for Chrome:
+
+```bash
+uv run pytest -m "browser(type='chrome')"
+```
+
+Run all tests with the `browser` marker, regardless of browser type:
+
+```bash
+uv run pytest -m "browser"
+```
+
+Run all tests except those with the `browser` marker:
+
+```bash
+uv run pytest -m "not browser"
+```
+
 ### Running tests in parallel in pytest
 
 **Link**: https://pypi.org/project/pytest-parallel/
