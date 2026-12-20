@@ -35,6 +35,7 @@ markers = [
     "testing: tests that I create just to work on a quick pytest test",
     "system: test all system related tests",
     "smoke: quick critical-path tests",
-    "slow: tests that take a long time to run"
+    "slow: tests that take a long time to run",
+    "type_testing: all tests that have type included for parameters and return types in repo"
 ]
 addopts = ["-n", "6"]
