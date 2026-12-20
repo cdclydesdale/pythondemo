@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
@@ -8,13 +10,16 @@ from webdriver_manager.chrome import ChromeDriverManager
 def chrome_driver():
     print("Loading Chrome browser")
     service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service)
-    driver.maximize_window()
-
-    yield driver
-
-    print("Quit Browser")
-    driver.quit()
+    options = webdriver.ChromeOptions()
+    if os.getenv("CI") == "true":
+        options.add_argument("--headless=new")
+    driver = webdriver.Chrome(service=service, options=options)
+    try:
+        driver.maximize_window()
+        yield driver
+    finally:
+        print("Quit Browser")
+        driver.quit()
 
 @pytest.mark.browser(type="chrome") 
 def test_app1(chrome_driver):

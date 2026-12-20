@@ -1,0 +1,24 @@
+name: Pytest
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Run non-browser tests in parallel
+        id: unit
+        run: uv run --locked pytest -v -m "not browser" -n 2
+
+      - name: Run Chrome tests sequentially
+        if: ${{ !cancelled() && steps.unit.outcome != 'skipped' }}
+        run: uv run --locked pytest -v -m "browser" -n 0
