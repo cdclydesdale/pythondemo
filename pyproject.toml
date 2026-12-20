@@ -25,6 +25,9 @@ dev = [
     "pytest-xdist>=3.8.0",
 ]
 
+[pytest]
+strict = true
+
 [tool.pytest.ini_options]
 markers = [
     "browser(type): mark a test to run on a specific browser",
