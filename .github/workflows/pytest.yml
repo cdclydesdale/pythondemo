@@ -17,8 +17,22 @@ jobs:
 
       - name: Run non-browser tests in parallel
         id: unit
-        run: uv run --locked pytest -v -m "not browser" -n 2
+        run: uv run --locked pytest -v -m "not browser" -n 2 --alluredir=allure-results
 
       - name: Run Chrome tests sequentially
         if: ${{ !cancelled() && steps.unit.outcome != 'skipped' }}
-        run: uv run --locked pytest -v -m "browser" -n 0
+        run: uv run --locked pytest -v -m "browser" -n 0 --alluredir=allure-results
+
+      - name: Generate Allure report
+        id: report
+        if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
+        run: npx --yes allure-commandline@2 generate allure-results --clean -o allure-report
+
+      - name: Upload Allure report
+        if: ${{ !cancelled() && steps.report.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 3
+          if-no-files-found: error

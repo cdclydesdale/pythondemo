@@ -1,5 +1,44 @@
 # pythondemo
-Testing using pytest framework in python
+Python tests using pytest, Selenium and Allure.
+
+## Continuous integration
+
+Every push to `main` triggers the [Pytest workflow](.github/workflows/pytest.yml).
+One Ubuntu runner runs non-browser tests with two pytest-xdist workers, then
+runs Chrome tests one at a time in headless mode. The job has a five-minute
+timeout. Both steps use `uv run --locked` to check the committed dependency lockfile.
+
+If a non-browser test fails, the Chrome tests still run. When results are
+available, CI generates a combined report even if tests failed. A test
+failure still fails the job.
+
+### View a CI report
+
+1. Open [Pytest runs](https://github.com/cdclydesdale/pythondemo/actions/workflows/pytest.yml) and select a run.
+2. Under **Artifacts**, download **allure-report** within three days of the run.
+3. Extract the ZIP into `allure-report/` so it contains `index.html`.
+4. From the parent directory, run `npx --yes allure-commandline@2 open allure-report`.
+
+Opening or generating a report with these commands requires Node.js with
+`npx` and Java. Tags include `unit`, `browser`, `chrome`, `type_testing`,
+`system` and `smoke`.
+
+### Generate an Allure report locally
+
+With uv and Chrome installed, run these commands from the repository root.
+Only the first command clears previous raw results so both groups appear
+in the same report. The generate command replaces the HTML in `allure-report/`.
+
+```bash
+uv run --locked pytest -v -m "not browser" -n 2 --alluredir=allure-results --clean-alluredir
+CI=true uv run --locked pytest -v -m "browser" -n 0 --alluredir=allure-results
+npx --yes allure-commandline@2 generate allure-results --clean -o allure-report
+npx --yes allure-commandline@2 open allure-report
+```
+
+Omit `CI=true` to see Chrome during local runs. Git ignores both generated directories.
+
+## Pytest commands
 
 pytest will run all test in current/subdirectory
 
