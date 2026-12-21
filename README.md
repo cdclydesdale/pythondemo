@@ -104,6 +104,12 @@ to execute using uv
 
 **Note:** the custom markers needs to be registered in either `pyproject.toml` or `pyest.ini` file
 
+### Running tests with Flake Fighters enabled
+
+```bash
+uv run pytest --flakefighters
+```
+
 ### Running browser tests
 
 Run tests marked for Chrome:
