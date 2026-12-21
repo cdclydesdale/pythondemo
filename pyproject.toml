@@ -23,6 +23,7 @@ build-backend = "uv_build"
 dev = [
     "allure-pytest>=2.16.2",
     "pytest>=9.2.0",
+    "pytest-dependency>=0.6.1",
     "pytest-xdist>=3.8.0",
 ]
 
@@ -36,6 +37,7 @@ markers = [
     "system: test all system related tests",
     "smoke: quick critical-path tests",
     "slow: tests that take a long time to run",
-    "type_testing: all tests that have type included for parameters and return types in repo"
+    "type_testing: all tests that have type included for parameters and return types in repo",
+    "portal: testing portal after successful user login"
 ]
 addopts = ["-n", "6"]
